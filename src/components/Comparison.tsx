@@ -113,7 +113,7 @@ export default function Comparison() {
             </p>
           </div>
           <div className="shrink-0">
-            <a href="/editorial-policy.html" className="editorial-link">
+            <a href="/editorial-policy" className="editorial-link">
               Read Editorial Policy →
             </a>
           </div>

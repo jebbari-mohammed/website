@@ -769,7 +769,7 @@ function buildHTML(post) {
         "@type": "Article",
         "headline": ${JSON.stringify(post.title)},
         "description": ${JSON.stringify(post.metaDescription)},
-        "author": {"@type": "Organization", "name": "IZEM Editorial", "url": "https://youraicoach.life/editorial-policy.html"},
+        "author": {"@type": "Organization", "name": "IZEM Editorial", "url": "https://youraicoach.life/editorial-policy"},
         "publisher": {"@type": "Organization", "name": "IZEM", "url": "https://youraicoach.life"},
         "accountablePerson": {"@type": "Person", "name": "Mohammed Jebbari", "url": "https://youraicoach.life/about"},
         "datePublished": "${today}",
@@ -824,7 +824,7 @@ function buildHTML(post) {
 <article>
     <div class="breadcrumb"><a href="/">Home</a> → <a href="/blog/">Blog</a></div>
     <h1>${post.title}</h1>
-    <p class="meta">${readableDate} · Published by <a href="/about">Mohammed Jebbari</a>, IZEM founder · <a href="/editorial-policy.html">AI-assisted draft</a></p>
+    <p class="meta">${readableDate} · Published by <a href="/about">Mohammed Jebbari</a>, IZEM founder · <a href="/editorial-policy">AI-assisted draft</a></p>
     ${post.content}
     ${post._relatedHTML || ''}
     <div class="cta-box">

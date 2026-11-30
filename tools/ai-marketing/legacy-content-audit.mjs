@@ -25,6 +25,7 @@ const HIGH_RISK_PATTERNS = [
   ['fabricated-anecdote', /\bmy phone rang\b/i],
   ['fabricated-anecdote', /\bI['’]ve found\b/i],
   ['fabricated-anecdote', /\bfrom my experience\b/i],
+  ['fabricated-anecdote', /\b(?:I remember (?:dragging|staring|feeling|thinking|walking)|I admit|I am standing|I was staring|when I first|my gym bag|my notebook)\b/i],
   ['unsupported-clinical-claim', /\b(?:clinical precision|clinically proven|medical-grade(?: accuracy| results?| scanning)?|diagnoses? your|cures? your)\b/i],
   ['unsupported-superlative', /\b(?:best app on the market|the best app in the world|guaranteed results?|100% accurate)\b/i],
   ['legacy-brand', /\bCallio\b/i],

@@ -89,10 +89,10 @@ export default function TrustAndPrivacy() {
             </div>
 
             <div className="editorial-privacy-links">
-              <a href="/privacy-policy.html" className="editorial-link">
+              <a href="/privacy-policy" className="editorial-link">
                 Privacy Policy →
               </a>
-              <a href="/terms.html" className="editorial-link">
+              <a href="/terms" className="editorial-link">
                 Terms of Service →
               </a>
             </div>
@@ -117,7 +117,7 @@ export default function TrustAndPrivacy() {
             </div>
 
             <div className="editorial-privacy-links">
-              <a href="/editorial-policy.html" className="editorial-link">
+              <a href="/editorial-policy" className="editorial-link">
                 Review our Editorial Standards →
               </a>
             </div>

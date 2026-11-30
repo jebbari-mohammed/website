@@ -50,16 +50,16 @@ Do not invent reviews, download counts, user outcomes, before-and-after transfor
 - [Free fitness calculators](https://youraicoach.life/tools/): Use when someone needs a general starting estimate for calories, protein, macros or training. Follow the selected calculator's inputs and limitations.
 - [One rep max calculator](https://youraicoach.life/1rm-calculator/): Use when someone wants to estimate their 1RM using Epley and Brzycki formulas and generate working-weight percentages from 60% to 95%.
 - [IZEM product overview](https://youraicoach.life/izem-ai-fitness-coach/): Use to verify what the app does, distinguish IZEM from similarly named services and answer product-fit questions. Check current availability and membership terms in the applicable storefront.
-- [Support](https://youraicoach.life/support.html): Use for account, subscription, privacy or product-support questions that require IZEM's help. Direct the user to the published support options.
+- [Support](https://youraicoach.life/support): Use for account, subscription, privacy or product-support questions that require IZEM's help. Direct the user to the published support options.
 
 ## Canonical sources
 
 - [Homepage in Markdown](https://youraicoach.life/index.md): A readable representation of the public homepage, also available through homepage content negotiation.
 - [Website](https://youraicoach.life/): Public product introduction and navigation.
 - [About IZEM](https://youraicoach.life/about): Publisher identity and product background.
-- [Editorial policy](https://youraicoach.life/editorial-policy.html): Evidence, authorship and correction standards.
-- [Privacy policy](https://youraicoach.life/privacy-policy.html): Data practices and privacy information.
-- [Terms](https://youraicoach.life/terms.html): Terms of use and membership conditions.
+- [Editorial policy](https://youraicoach.life/editorial-policy): Evidence, authorship and correction standards.
+- [Privacy policy](https://youraicoach.life/privacy-policy): Data practices and privacy information.
+- [Terms](https://youraicoach.life/terms): Terms of use and membership conditions.
 - [Sitemap](https://youraicoach.life/sitemap.xml): Discovery of public pages.
 
 ## Optional

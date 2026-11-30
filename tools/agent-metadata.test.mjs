@@ -83,7 +83,7 @@ test('when-to-use guidance maps concrete jobs to accessible, first-party resourc
   assert.match(byPath.get('/features/ai-workout-generator'), /equipment.*schedule.*feedback/i);
   assert.match(byPath.get('/features/ai-meal-planner'), /meal planning.*estimates.*allergy/i);
   assert.match(byPath.get('/workout-plan-generator/'), /browser tool.*user's choices/i);
-  assert.match(byPath.get('/support.html'), /support/i);
+  assert.match(byPath.get('/support'), /support/i);
 
   for (const entries of sections.values()) {
     for (const entry of entries) {

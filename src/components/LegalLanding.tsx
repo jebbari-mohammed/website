@@ -30,9 +30,9 @@ export default function LegalLanding() {
             <span>IZEM</span> / COACHING SYSTEM
           </a>
           <nav aria-label="Site navigation">
-            <a href="/privacy-policy.html">Privacy</a>
-            <a href="/terms.html">Terms</a>
-            <a href="/support.html">Support</a>
+            <a href="/privacy-policy">Privacy</a>
+            <a href="/terms">Terms</a>
+            <a href="/support">Support</a>
           </nav>
         </div>
       </header>
@@ -75,9 +75,9 @@ export default function LegalLanding() {
 
         <footer className="footer">
           <nav aria-label="Footer navigation">
-            <a href="/privacy-policy.html">Privacy Policy</a>
-            <a href="/terms.html">Terms of Use</a>
-            <a href="/support.html">Support</a>
+            <a href="/privacy-policy">Privacy Policy</a>
+            <a href="/terms">Terms of Use</a>
+            <a href="/support">Support</a>
             <a href="mailto:support@youraicoach.life">Contact</a>
           </nav>
           © 2026 IZEM. Adult-only general wellness coaching.
