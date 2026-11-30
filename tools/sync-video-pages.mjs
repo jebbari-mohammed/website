@@ -1,4 +1,4 @@
-import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -82,6 +82,13 @@ function googleVideoDateTime(value) {
 
 function firstMatch(html, regex) {
   return decodeEntities(html.match(regex)?.[1]?.trim() || '')
+}
+
+function isNoindex(html) {
+  return (html.match(/<meta\b[^>]*>/gi) || []).some((tag) => {
+    if ((attribute(tag, 'name') || '').toLowerCase() !== 'robots') return false
+    return /(?:^|,)\s*noindex(?:\s|,|$)/i.test(attribute(tag, 'content') || '')
+  })
 }
 
 function pageMetadata(html, relativePath) {
@@ -256,6 +263,14 @@ function transformArticle(html, videoMap) {
     const video = videoMap.get(id)
     return video ? renderArticleVideoCard(video) : iframe
   })
+  next = next.replace(/<!-- IZEM_VIDEO_START -->[\s\S]*?<!-- IZEM_VIDEO_END -->\s*/gi, (block) => {
+    const id = block.match(/data-video-id\s*=\s*["']([^"']+)["']/i)?.[1] || ''
+    return !id || videoMap.has(id) ? block : ''
+  })
+  next = next.replace(/<a\b[^>]*data-izem-video-card\s*=\s*(["'])true\1[^>]*>[\s\S]*?<\/a>/gi, (card) => {
+    const id = attribute(card, 'data-video-id') || ''
+    return !id || videoMap.has(id) ? card : ''
+  })
   next = removeArticleVideoSchema(next)
   return next
 }
@@ -416,7 +431,13 @@ ${JSON.stringify(schema, null, 2)}
     <section class="related" aria-labelledby="related-reading">
       <h2 id="related-reading">Related IZEM reading</h2>
       <ul>
-${sources.map((source) => `        <li><a href="${htmlEscape(new URL(source.canonical).pathname)}">${htmlEscape(source.title)}</a></li>`).join('\n')}
+${(sources.length
+  ? sources.map((source) => `        <li><a href="${htmlEscape(new URL(source.canonical).pathname)}">${htmlEscape(source.title)}</a></li>`)
+  : [
+      '        <li><a href="/blog/">IZEM Coaching Blog &amp; Guides</a></li>',
+      '        <li><a href="/izem-ai-fitness-coach/">IZEM AI Fitness Coach</a></li>',
+    ]
+).join('\n')}
       </ul>
     </section>
   </main>
@@ -482,10 +503,15 @@ const existingCatalog = await readJson(catalogPath, { videos: [] })
 const existingVideos = new Map((existingCatalog.videos || []).map((video) => [video.id, video]))
 const discovered = new Map()
 const articleHtml = new Map()
+const noindexArticlePaths = new Set()
 
 for (const file of articleFiles) {
   const html = await readFile(file.absolutePath, 'utf8')
   articleHtml.set(file.relativePath, html)
+  if (isNoindex(html)) {
+    noindexArticlePaths.add(file.relativePath)
+    continue
+  }
   const page = pageMetadata(html, file.relativePath)
   const candidates = []
 
@@ -513,15 +539,20 @@ for (const file of articleFiles) {
 
 for (const existing of existingVideos.values()) {
   if (!discovered.has(existing.id)) {
-    discovered.set(existing.id, existing.sources || [])
+    discovered.set(
+      existing.id,
+      (existing.sources || []).filter((source) => !noindexArticlePaths.has(source.relativePath)),
+    )
   }
 }
 
 const videos = [...discovered.entries()]
   .map(([id, sources]) => {
-    const sortedSources = [...sources].sort(
-      (left, right) => sourcePriority(left) - sourcePriority(right) || left.relativePath.localeCompare(right.relativePath),
-    )
+    const sortedSources = [...sources]
+      .filter((source) => !noindexArticlePaths.has(source.relativePath))
+      .sort(
+        (left, right) => sourcePriority(left) - sourcePriority(right) || left.relativePath.localeCompare(right.relativePath),
+      )
     const preferred = sortedSources[0] || {}
     const existing = existingVideos.get(id) || {}
     const title = stripVideoSuffix(existing.title || preferred.title || `IZEM video ${id}`)
@@ -542,10 +573,31 @@ const videos = [...discovered.entries()]
       })).filter((source) => source.canonical),
     }
   })
+  .filter((video) => video.sources.length > 0)
   .sort((left, right) => right.uploadDate.localeCompare(left.uploadDate) || left.title.localeCompare(right.title))
 
 const videoMap = new Map(videos.map((video) => [video.id, video]))
 const changedFiles = []
+
+for (const entry of await readdir(youtubeDirectory, { withFileTypes: true })) {
+  if (entry.isDirectory() && entry.name !== 'thumbnails' && !videoMap.has(entry.name)) {
+    const staleDir = path.join(youtubeDirectory, entry.name)
+    changedFiles.push(path.relative(projectRoot, staleDir))
+    if (!checkOnly) await rm(staleDir, { recursive: true, force: true })
+  }
+}
+
+const thumbnailsDirectory = path.join(youtubeDirectory, 'thumbnails')
+for (const entry of await readdir(thumbnailsDirectory, { withFileTypes: true })) {
+  if (entry.isFile() && entry.name.endsWith('.svg')) {
+    const id = entry.name.slice(0, -4)
+    if (!videoMap.has(id)) {
+      const staleThumb = path.join(thumbnailsDirectory, entry.name)
+      changedFiles.push(path.relative(projectRoot, staleThumb))
+      if (!checkOnly) await rm(staleThumb, { force: true })
+    }
+  }
+}
 
 for (const file of articleFiles) {
   const current = articleHtml.get(file.relativePath)

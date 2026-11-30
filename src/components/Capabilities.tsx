@@ -174,8 +174,8 @@ export default function Capabilities() {
 
         <div className="editorial-product-links">
           <a href="/izem-ai-fitness-coach/">Read the full product overview</a>
-          <a href="/privacy-policy.html">Privacy & data controls</a>
-          <a href="/terms.html">Safety & membership terms</a>
+          <a href="/privacy-policy">Privacy & data controls</a>
+          <a href="/terms">Safety & membership terms</a>
         </div>
       </div>
     </section>

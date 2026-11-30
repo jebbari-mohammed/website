@@ -37,7 +37,7 @@ The website does not publish a public app API or MCP endpoint. Website requests 
 - [Meal planning](https://youraicoach.life/features/ai-meal-planner): Use when connecting meal planning to workouts and nutrition targets; preserve estimate and allergy limitations.
 - [Free workout generator](https://youraicoach.life/workout-plan-generator/): Use when building a starting routine; open the browser tool and enter the user's choices.
 - [Fitness calculators](https://youraicoach.life/tools/): Use when a user needs a general starting estimate for calories, protein or training; follow the chosen calculator's inputs.
-- [Support](https://youraicoach.life/support.html): Use for account, subscription or product questions; direct the user to the published support options.
+- [Support](https://youraicoach.life/support): Use for account, subscription or product questions; direct the user to the published support options.
 
 ## Canonical sources
 
@@ -211,7 +211,7 @@ test('llms validation exposes usable links and when-to-use sections from a confo
   assert.ok(result.sections.has('When to use IZEM'));
   assert.ok(result.links.every(link => link instanceof URL));
   assert.ok(result.links.some(link => link.href === `${origin}/index.md`));
-  assert.ok(result.links.some(link => link.href === `${origin}/support.html`));
+  assert.ok(result.links.some(link => link.href === `${origin}/support`));
 });
 
 test('llms validation rejects malformed structure and missing task guidance', async t => {
@@ -411,7 +411,7 @@ test('the complete verifier checks negotiated bodies, HEAD, discovery files, ima
   assert.deepEqual(fixture.calls.filter(call => call.url.pathname === '/' && call.method === 'GET').slice(0, 4).map(call => call.accept), [
     'text/markdown', 'text/html', 'text/markdown', 'text/html',
   ]);
-  for (const pathname of ['/', '/index.md', '/llms.txt', imagePath, '/support.html', ...requiredMachines]) {
+  for (const pathname of ['/', '/index.md', '/llms.txt', imagePath, '/support', ...requiredMachines]) {
     assert.ok(result.checkedUrls.includes(`${origin}${pathname}`), `Expected a checked URL for ${pathname}`);
   }
   for (const pathname of ['/', missingPath]) {
@@ -445,12 +445,12 @@ test('the verifier records failed Vary and soft-404 responses while continuing t
 
 test('broken discovered endpoints and fetch errors are reported, with remaining endpoints still checked', async t => {
   const fixture = fixtureFetch(({ url }) => {
-    if (url.pathname === '/support.html') return { status: 404 };
+    if (url.pathname === '/support') return { status: 404 };
     if (url.pathname === '/blog/feed.xml') throw new Error('Fixture connection failed for RSS');
   });
   const result = await verifyAgentReadiness(origin, { fetchImpl: fixture.fetchImpl, publicDirectory: emptyPublicDirectory(t) });
   assert.equal(result.ok, false);
-  assert.ok(result.results.some(entry => !entry.ok && /support\.html/.test(entry.name)), JSON.stringify(result.results));
+  assert.ok(result.results.some(entry => !entry.ok && /\/support\b/.test(entry.name)), JSON.stringify(result.results));
   assert.ok(result.results.some(entry => !entry.ok && /Fixture connection failed for RSS/.test(String(entry.error))));
   assert.ok(result.checkedUrls.includes(`${origin}/.well-known/assetlinks.json`));
 });

@@ -102,11 +102,6 @@ export default function Footer() {
                   Coaching Blog & Insights
                 </a>
               </li>
-              <li>
-                <a href="/glossary/" className="text-textSecondary hover:text-primary transition-colors">
-                  Fitness Glossary
-                </a>
-              </li>
             </ul>
           </div>
 
@@ -117,22 +112,22 @@ export default function Footer() {
             </h3>
             <ul className="flex flex-col gap-2.5 text-sm">
               <li>
-                <a href="/about.html" className="text-textSecondary hover:text-primary transition-colors">
+                <a href="/about" className="text-textSecondary hover:text-primary transition-colors">
                   About Mohammed Jebbari & IZEM
                 </a>
               </li>
               <li>
-                <a href="/editorial-policy.html" className="text-textSecondary hover:text-primary transition-colors">
+                <a href="/editorial-policy" className="text-textSecondary hover:text-primary transition-colors">
                   Editorial Standards
                 </a>
               </li>
               <li>
-                <a href="/privacy-policy.html" className="text-textSecondary hover:text-primary transition-colors">
+                <a href="/privacy-policy" className="text-textSecondary hover:text-primary transition-colors">
                   Privacy Policy
                 </a>
               </li>
               <li>
-                <a href="/terms.html" className="text-textSecondary hover:text-primary transition-colors">
+                <a href="/terms" className="text-textSecondary hover:text-primary transition-colors">
                   Terms of Service
                 </a>
               </li>
@@ -142,7 +137,7 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href="/support.html" className="text-textSecondary hover:text-primary transition-colors">
+                <a href="/support" className="text-textSecondary hover:text-primary transition-colors">
                   Support
                 </a>
               </li>
@@ -159,9 +154,9 @@ export default function Footer() {
         <div className="editorial-footer-bottom">
           <p>© 2026 IZEM AI Fitness Coach. All rights reserved.</p>
           <div className="flex items-center gap-6">
-            <a href="/privacy-policy.html" className="hover:text-textPrimary transition-colors">Privacy</a>
-            <a href="/terms.html" className="hover:text-textPrimary transition-colors">Terms</a>
-            <a href="/editorial-policy.html" className="hover:text-textPrimary transition-colors">Editorial</a>
+            <a href="/privacy-policy" className="hover:text-textPrimary transition-colors">Privacy</a>
+            <a href="/terms" className="hover:text-textPrimary transition-colors">Terms</a>
+            <a href="/editorial-policy" className="hover:text-textPrimary transition-colors">Editorial</a>
             <a href="/sitemap.xml" className="hover:text-textPrimary transition-colors">Sitemap</a>
           </div>
         </div>

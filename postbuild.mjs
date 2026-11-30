@@ -20,11 +20,10 @@ const SYSTEM_CHROME_PATHS = [
 ];
 const PUBLISHER_ATTRIBUTION = `<aside data-izem-publisher="true" aria-label="Publisher information" style="max-width:920px;margin:32px auto 20px;padding:16px 20px;border-top:1px solid rgba(148,163,184,.25);color:#94A3B8;font:14px/1.6 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;text-align:center">
       <a data-izem-brand-logo="true" href="/" aria-label="IZEM home" style="display:inline-flex;margin-bottom:10px;border-radius:18px;box-shadow:0 10px 30px rgba(20,210,220,.22)"><img src="${BRAND_LOGO_PATH}" alt="IZEM app logo" width="64" height="64" loading="lazy" decoding="async" style="display:block;width:64px;height:64px;border-radius:18px;object-fit:cover"></a><br>
-      Published by <a href="/about" style="color:#00D4FF">${PUBLISHER_NAME}</a>, founder of IZEM. Editorial pages may use disclosed AI assistance; IZEM remains accountable for corrections. <a href="/editorial-policy.html" style="color:#00D4FF">Editorial policy</a>.
+      Published by <a href="/about" style="color:#00D4FF">${PUBLISHER_NAME}</a>, founder of IZEM. Editorial pages may use disclosed AI assistance; IZEM remains accountable for corrections. <a href="/editorial-policy" style="color:#00D4FF">Editorial policy</a>.
       <nav data-izem-site-links="true" aria-label="Explore IZEM" style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:10px">
         <a href="/izem-ai-fitness-coach/" style="color:#CBD5E1">AI Coach</a>
         <a href="/blog/" style="color:#CBD5E1">Blog</a>
-        <a href="/glossary/" style="color:#CBD5E1">Glossary</a>
         <a href="/tools/" style="color:#CBD5E1">Calculators</a>
         <a href="/comparisons/" style="color:#CBD5E1">Comparisons</a>
         <a href="/youtube/" style="color:#CBD5E1">Videos</a>

@@ -122,7 +122,7 @@ async function generateComparisonPage() {
     <meta property="og:type" content="website">
     <meta name="robots" content="index, follow">
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"WebPage","name":${JSON.stringify(data.title)},"url":"https://youraicoach.life/${slug}/","author":{"@type":"Organization","name":"IZEM Editorial","url":"https://youraicoach.life/editorial-policy.html"},"publisher":{"@type":"Organization","name":"IZEM","url":"https://youraicoach.life"},"accountablePerson":{"@type":"Person","name":"Mohammed Jebbari","url":"https://youraicoach.life/about"}}
+    {"@context":"https://schema.org","@type":"WebPage","name":${JSON.stringify(data.title)},"url":"https://youraicoach.life/${slug}/","author":{"@type":"Organization","name":"IZEM Editorial","url":"https://youraicoach.life/editorial-policy"},"publisher":{"@type":"Organization","name":"IZEM","url":"https://youraicoach.life"},"accountablePerson":{"@type":"Person","name":"Mohammed Jebbari","url":"https://youraicoach.life/about"}}
     </script>
     <style>
         *{margin:0;padding:0;box-sizing:border-box}
@@ -152,7 +152,7 @@ async function generateComparisonPage() {
 <body>
 <nav class="nav"><div class="ni"><a href="/" class="nb">⚡ IZEM</a><a href="/" style="color:#94A3B8;font-size:.9rem;text-decoration:none">Back to Home</a></div></nav>
 <div class="container">
-    <p style="color:#94A3B8;font-size:.9rem;margin-bottom:24px">Published by <a href="/about" style="color:#00D4FF">Mohammed Jebbari</a>, IZEM founder · <a href="/editorial-policy.html" style="color:#00D4FF">AI-assisted draft and comparison policy</a></p>
+    <p style="color:#94A3B8;font-size:.9rem;margin-bottom:24px">Published by <a href="/about" style="color:#00D4FF">Mohammed Jebbari</a>, IZEM founder · <a href="/editorial-policy" style="color:#00D4FF">AI-assisted draft and comparison policy</a></p>
     ${data.html}
     
     <div class="cta-box">
