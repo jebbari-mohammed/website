@@ -15,6 +15,9 @@ const STRICT_MARKER = 'data-owner-visual-policy="objects-only-v1"';
 const VIDEO_START = '<!-- IZEM_VIDEO_START -->';
 const VIDEO_END = '<!-- IZEM_VIDEO_END -->';
 const CANONICAL_ORIGIN = 'https://youraicoach.life';
+// Retired articles stay reachable but carry robots noindex. They are out of
+// the release pipeline, so they owe no dedicated video.
+const ROBOTS_NOINDEX = /<meta\b(?=[^>]*\bname=["']robots["'])(?=[^>]*\bcontent=["'][^"']*\bnoindex\b)[^>]*>/i;
 
 function parseArgs(argv) {
   const args = { checkAll: false, findPending: false, file: '' };
@@ -107,6 +110,7 @@ function validate(file, records, { force = false } = {}) {
   if (!contracted) return { rel, slug, creation, contracted: false, errors: [] };
 
   const html = fs.readFileSync(file, 'utf8');
+  if (!force && ROBOTS_NOINDEX.test(html)) return { rel, slug, creation, contracted: false, errors: [] };
   const expectedUrl = `${CANONICAL_ORIGIN}/blog/${slug}`;
   const canonical = canonicalFrom(html);
   const videoId = videoIdFrom(html);

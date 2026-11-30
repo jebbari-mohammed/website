@@ -79,9 +79,11 @@ jobs:
 
           # Any article that has entered the strict object-only pipeline is not
           # release-ready until the established IZEM video block is attached.
+          # Retired (robots noindex) articles are out of the pipeline.
           while IFS= read -r post; do
             [ -z "$post" ] && continue
             if grep -q 'data-owner-visual-policy="objects-only-v1"' "$post" \
+              && ! grep -Eqi '<meta[^>]*name="robots"[^>]*content="[^"]*noindex' "$post" \
               && ! grep -q '<!-- IZEM_VIDEO_START -->' "$post"; then
               echo "Deployment deferred: $post is waiting for its validated NotebookLM/YouTube video."
               blocked=1
