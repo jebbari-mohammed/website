@@ -160,20 +160,35 @@ export default function Footer() {
             <a href="/sitemap.xml" className="hover:text-textPrimary transition-colors">Sitemap</a>
           </div>
         </div>
-        <a
-          href="https://nicklaunches.com/products/izem/"
-          target="_blank"
-          rel="noopener nofollow sponsored"
-          className="mx-auto mt-6 block w-fit max-w-full"
-        >
-          <img
-            src="https://nicklaunches.com/badges/featured-dark.png"
-            alt="IZEM on Nick Launches"
-            width="244"
-            height="56"
-            loading="lazy"
-          />
-        </a>
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
+          <a
+            href="https://nicklaunches.com/products/izem/"
+            target="_blank"
+            rel="noopener nofollow sponsored"
+            className="block w-fit max-w-full"
+          >
+            <img
+              src="https://nicklaunches.com/badges/featured-dark.png"
+              alt="IZEM on Nick Launches"
+              width="244"
+              height="56"
+              loading="lazy"
+            />
+          </a>
+          <a
+            href="https://launchstag.com/p/izem"
+            target="_blank"
+            rel="noopener"
+            className="block w-fit max-w-full"
+          >
+            <img
+              src="https://launchstag.com/badge-light.svg"
+              alt="Featured on Launchstag"
+              width="198"
+              height="62"
+            />
+          </a>
+        </div>
       </div>
     </footer>
   );
