@@ -1,0 +1,15 @@
+{
+  "provider": "umami-cloud",
+  "scriptUrl": "https://cloud.umami.is/script.js",
+  "websiteId": "f9afd3bf-b210-43d4-a495-f5164cd2198e",
+  "domains": "youraicoach.life",
+  "excludedPages": [
+    "privacy-policy.html",
+    "terms.html",
+    "support.html",
+    "email-action.html"
+  ],
+  "excludedFolders": [
+    "blog/drafts"
+  ]
+}
