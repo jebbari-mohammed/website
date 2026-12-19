@@ -7,7 +7,8 @@
     "privacy-policy.html",
     "terms.html",
     "support.html",
-    "email-action.html"
+    "email-action.html",
+    "download.html"
   ],
   "excludedFolders": [
     "blog/drafts"

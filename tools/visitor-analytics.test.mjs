@@ -9,7 +9,7 @@ const config = {
   scriptUrl: 'https://cloud.umami.is/script.js',
   websiteId: '00000000-0000-4000-8000-000000000000',
   domains: 'youraicoach.life',
-  excludedPages: ['privacy-policy.html', 'terms.html', 'support.html', 'email-action.html'],
+  excludedPages: ['privacy-policy.html', 'terms.html', 'support.html', 'email-action.html', 'download.html'],
   excludedFolders: ['blog/drafts'],
 };
 
@@ -20,7 +20,7 @@ test('injects once, before </head>', () => {
 });
 
 test('legal, support, account and draft pages stay script-free', () => {
-  for (const page of ['privacy-policy.html', 'terms/index.html', 'support.html', 'email-action.html', 'blog/drafts/a.html']) {
+  for (const page of ['privacy-policy.html', 'terms/index.html', 'support.html', 'email-action.html', 'download/index.html', 'blog/drafts/a.html']) {
     assert.equal(isExcluded(page, config), true, page);
   }
   for (const page of ['index.html', 'blog/how-to-use-ai-personal-trainer.html', 'tools/index.html']) {
