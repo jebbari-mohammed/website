@@ -9,7 +9,7 @@ const verifiedPillars = [
 
 const securityBadges = [
   { label: 'Built for iOS & Android', icon: Smartphone },
-  { label: 'Available on Google Play', icon: CheckCircle2 },
+  { label: 'On the App Store and Google Play', icon: CheckCircle2 },
 ];
 
 export default function EcosystemStrip() {

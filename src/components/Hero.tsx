@@ -48,7 +48,7 @@ export default function Hero() {
       <div className="editorial-container">
         <div className="athletic-hero-layout">
           <div className="athletic-hero-copy">
-            <p className="athletic-hero-status"><span aria-hidden="true" />Available now on Google Play</p>
+            <p className="athletic-hero-status"><span aria-hidden="true" />Available on the App Store and Google Play</p>
             <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="athletic-hero-heading">
               <span className="athletic-wordmark">IZEM.</span>{' '}
               <span className="athletic-hero-title">Your AI Personal Trainer</span>
@@ -57,10 +57,13 @@ export default function Hero() {
               Workouts, meals and coaching that share the same context. IZEM connects weekly plans, training logs, progress, AI chat and eligible voice calls around one profile.
             </p>
             <p className="athletic-hero-note">
-              Download IZEM for Android on Google Play, or build a starting plan with the free workout generator on this website.
+              Download IZEM for iPhone or Android, or build a starting plan with the free workout generator on this website.
             </p>
             <div className="athletic-hero-actions">
-              <a href={storeLinks.google} className="editorial-button athletic-primary-action">
+              <a href={storeLinks.apple} className="editorial-button athletic-primary-action">
+                <span>Download on the App Store</span><ArrowRight aria-hidden="true" size={18} />
+              </a>
+              <a href={storeLinks.google} className="editorial-button editorial-button-secondary">
                 <span>Get it on Google Play</span><ArrowRight aria-hidden="true" size={18} />
               </a>
               <a href="/workout-plan-generator/" className="editorial-link">Try the free workout generator</a>

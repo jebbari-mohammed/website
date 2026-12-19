@@ -20,7 +20,7 @@ const trustPillars = [
   {
     icon: ShieldCheck,
     title: 'Store-Managed Billing',
-    desc: 'IZEM is available on Google Play for Android. In-app purchases use Google Play billing. IZEM does not process your payment card numbers.',
+    desc: 'IZEM is available on the App Store for iPhone and on Google Play for Android. In-app purchases use Apple or Google Play billing. IZEM does not process your payment card numbers.',
   },
 ];
 

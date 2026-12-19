@@ -179,7 +179,7 @@ test('homepage application, service, website and publisher share resolvable enti
   assert.equal(app.author['@id'], `${origin}/#organization`);
   assert.equal(app.publisher['@id'], `${origin}/#organization`);
   assert.equal(app.installUrl, 'https://play.google.com/store/apps/details?id=com.ai.gym.coach');
-  assert.deepEqual(app.sameAs, [app.installUrl]);
+  assert.deepEqual(app.sameAs, [app.installUrl, 'https://apps.apple.com/app/id6760679807']);
   assert.ok(app.alternateName.includes('IZEM: AI Fitness Coach'));
   assert.equal(byId.get(`${origin}/#organization`).sameAs.includes(app.installUrl), false,
     'The Play listing identifies the app, not the publisher organization');
@@ -271,6 +271,8 @@ test('the canonical product overview uses the same app identity and current avai
   assert.match(overview('body').text(), /IZEM is available for Android on Google Play\./);
   assert.equal(overview('a[href="https://play.google.com/store/apps/details?id=com.ai.gym.coach"]').length, 1);
   assert.match(overview('#official-android-listing + p').text(), /IZEM: AI Fitness Coach.*AppsHF.*com\.ai\.gym\.coach/);
-  assert.match(overview('body').text(), /The iOS App Store listing is not yet available\./);
+  assert.equal(overview('a[href="https://apps.apple.com/app/id6760679807"]').length, 1);
+  assert.match(overview('#official-iphone-listing + p').text(), /IZEM is available for iPhone on the App Store\./);
+  assert.doesNotMatch(overview('body').text(), /not yet available/);
   assert.doesNotMatch(overview('body').text(), /\$24\.99/);
 });

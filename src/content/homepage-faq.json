@@ -32,9 +32,9 @@
     {
       "id": "app-availability",
       "question": "Is IZEM available on iOS and Android?",
-      "answer": "IZEM is available for Android on Google Play. The iOS App Store listing is not yet available. Store availability, pricing and subscription terms depend on your region and account. You can also use the free website tools.",
-      "href": "https://play.google.com/store/apps/details?id=com.ai.gym.coach",
-      "linkLabel": "Get IZEM on Google Play"
+      "answer": "IZEM is available on the App Store for iPhone and on Google Play for Android. Store availability, pricing and subscription terms depend on your region and account. You can also use the free website tools.",
+      "href": "/download/",
+      "linkLabel": "Download IZEM for iPhone or Android"
     },
     {
       "id": "coaching-limits",
