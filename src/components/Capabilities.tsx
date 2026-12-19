@@ -121,7 +121,7 @@ export default function Capabilities() {
               Explore IZEM’s Coaching Features.
             </h2>
             <p className="editorial-intro">
-              IZEM is available on Google Play for Android. These product capabilities depend on platform and account eligibility; current purchase terms are shown in the app and storefront.
+              IZEM is available on the App Store for iPhone and on Google Play for Android. These product capabilities depend on platform and account eligibility; current purchase terms are shown in the app and storefront.
             </p>
           </motion.div>
 

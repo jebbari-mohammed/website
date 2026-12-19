@@ -14,7 +14,7 @@ export default function FinalCTA() {
           transition={{ duration: 0.6 }}
         >
           <div className="editorial-eyebrow">
-            <span>AVAILABLE NOW ON GOOGLE PLAY</span>
+            <span>AVAILABLE ON THE APP STORE AND GOOGLE PLAY</span>
           </div>
 
           <h2 className="editorial-title">
@@ -29,6 +29,14 @@ export default function FinalCTA() {
           </p>
 
           <div className="editorial-final-actions">
+            <a
+              href={storeLinks.apple}
+              className="editorial-button"
+            >
+              <span>Download on the App Store</span>
+              <ArrowRight size={18} />
+            </a>
+
             <a
               href={storeLinks.google}
               className="editorial-button"
@@ -52,7 +60,7 @@ export default function FinalCTA() {
             </span>
             <span className="flex items-center gap-1.5">
               <CheckCircle2 size={14} aria-hidden="true" />
-              Available for Android on Google Play
+              Available for iPhone and Android
             </span>
             <span className="flex items-center gap-1.5">
               <CheckCircle2 size={14} aria-hidden="true" />

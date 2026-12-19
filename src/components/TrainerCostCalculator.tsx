@@ -115,7 +115,7 @@ export default function TrainerCostCalculator() {
                       IZEM
                     </div>
                     <p className="editorial-budget-status">
-                      On Google Play
+                      On iPhone and Android
                     </p>
                     <p className="text-[11px] text-primary/80 mt-1">
                       See the app for current membership pricing
