@@ -113,7 +113,7 @@ test('agent guidance preserves material product limits and avoids an unverified 
   assert.match(llms, /7-day free trial only when the storefront confirms/);
   assert.match(llms, /eligible trial includes up to 15 voice minutes total/);
   assert.match(llms, /once and capped at three connected minutes/);
-  assert.match(llms, /up to 300 live voice-coaching minutes per usage cycle/);
+  assert.match(llms, /monthly voice-coaching allowance; the current amount is stated in the Terms of Use/);
   assert.match(llms, /Individual calls are capped at 15 minutes/);
   assert.match(llms, /Voice calls.*do not receive Apple Health context/);
   assert.match(llms, /Apple Health access is read-only/);
