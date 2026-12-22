@@ -14,10 +14,10 @@ const stats = [
     detail: 'When offered during onboarding, an eligible non-subscriber can test one complimentary coach call, once. It is capped at three connected minutes.',
   },
   {
-    value: '300',
-    unit: 'min / month',
+    value: 'Live calls',
+    unit: 'up to 15 min',
     label: 'IZEM Elite Voice Coaching',
-    detail: 'A paid monthly subscription includes up to 300 live voice-coaching minutes per usage cycle, with individual calls capped at 15 minutes.',
+    detail: 'A paid membership includes a monthly voice-coaching allowance, with individual calls capped at 15 minutes.',
   },
   {
     value: 'Optional',

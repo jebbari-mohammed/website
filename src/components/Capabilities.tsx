@@ -28,7 +28,7 @@ const groups: CapabilityGroup[] = [
     items: [
       'AI text chat plus live two-way voice conversations.',
       'Premium members can start a coach call; optional coach-initiated calls can support workouts and review moments when enabled.',
-      'A paid monthly subscription includes up to 300 live voice-coaching minutes per usage cycle, with individual calls capped at 15 minutes.',
+      'A paid membership includes a monthly voice-coaching allowance, with individual calls capped at 15 minutes.',
       'Coach context can include today’s workout, meal plan, logged meals, recent performance, prior supported call summaries and useful saved preferences.',
       'A user-controlled coaching-intensity setting changes tone, directness, pacing and emotional intensity.',
     ],

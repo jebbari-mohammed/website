@@ -30,7 +30,7 @@ On supported iPhones, separately permitted Apple Health access is read-only. A b
 - Storefront availability can vary during release and rollout. Verify the applicable storefront for current availability, price, currency, renewal period, any annual option, eligibility and purchase terms. This file does not quote an exact membership price.
 - When offered at the end of onboarding, an eligible account can start a 7-day free trial only when the storefront confirms a zero-price one-week introductory offer and eligibility. The app does not assume every account qualifies. An eligible trial includes up to 15 voice minutes total.
 - When offered, an eligible non-subscriber can try one complimentary onboarding coach call, available once and capped at three connected minutes. An unanswered ring may be retried.
-- A paid monthly subscription includes up to 300 live voice-coaching minutes per usage cycle. Individual calls are capped at 15 minutes. Do not describe this allowance as unlimited calling.
+- A paid membership includes a monthly voice-coaching allowance; the current amount is stated in the Terms of Use at https://youraicoach.life/terms. Individual calls are capped at 15 minutes. Do not describe this allowance as unlimited calling.
 
 **Safety, evidence and attribution**
 
