@@ -74,12 +74,12 @@ async function assertChooser(page, label) {
   assert.deepEqual(destinations, [links.apple, links.google], `${label}: chooser must preserve both configured store URLs`)
   const state = await page.evaluate(() => ({
     overflow: document.documentElement.scrollWidth > innerWidth,
-    hasScript: document.querySelector('script') !== null,
+    scripts: [...document.scripts].map((script) => script.dataset.izemStoreRedirect || script.src || 'unknown'),
     noindex: document.querySelector('meta[name="robots"]')?.content.includes('noindex'),
     back: document.querySelector('a.back')?.getAttribute('href'),
   }))
   assert.equal(state.overflow, false, `${label}: chooser must not overflow`)
-  assert.equal(state.hasScript, false, `${label}: static chooser must work without JavaScript`)
+  assert.deepEqual(state.scripts, ['true'], `${label}: chooser may only carry its own store redirect script`)
   assert.equal(state.noindex, true, `${label}: chooser must retain noindex`)
   assert.equal(state.back, '/', `${label}: chooser must link back to IZEM`)
 }
@@ -205,6 +205,32 @@ try {
     await assertChooser(page, `no-JavaScript ${width}px`)
     await screenshot(page, `chooser-${width}`)
     await page.close()
+  }
+
+  // The shared /download/ link itself opens the matching store on phones and tablets.
+  for (const [name, profile, expected] of [
+    ['iphone', profiles.iphone, links.apple],
+    ['ipad-desktop-mode', profiles.ipadDesktop, links.apple],
+    ['android', profiles.android, links.google],
+    ['mac', profiles.mac, null],
+    ['windows', profiles.windows, null],
+    ['linux', profiles.linux, null],
+  ]) {
+    const { page, runtimeErrors, interceptedStores } = await createPage({ width: 390, height: 844 }, profile)
+    const redirect = expected && page.waitForRequest((request) => request.isNavigationRequest() && request.url() === expected)
+    await page.goto(`${origin}/download/`, { waitUntil: 'load' }).catch((error) => {
+      // The intercepted store navigation can abort the original load.
+      if (!expected) throw error
+    })
+    if (expected) await redirect
+    else {
+      await new Promise((resolve) => setTimeout(resolve, 300))
+      await assertChooser(page, `direct ${name}`)
+    }
+    assert.deepEqual(interceptedStores, expected ? [expected] : [], `Direct /download/ ${name}: wrong automatic destination`)
+    assert.deepEqual(runtimeErrors, [], `Direct /download/ ${name}: browser runtime errors`)
+    await page.close()
+    console.log(`Direct /download/ ${name}: ${expected ? 'opens ' + expected : 'keeps the two store buttons'}.`)
   }
 
   // The action is portaled into the same bar; exercise both retained controls.

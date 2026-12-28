@@ -2,6 +2,19 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <script data-izem-store-redirect="true">
+    // Runs before anything is drawn: iPhone, iPad and Android go straight to
+    // their store. Other devices, and no-JavaScript browsers, get the buttons.
+    (function (ua) {
+      // Android first: some Android browsers also mention Apple wording.
+      var url = /android/i.test(ua) ? 'https://play.google.com/store/apps/details?id=com.ai.gym.coach'
+        // iPadOS desktop mode reports itself as a Mac, but has a touch screen.
+        : /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1) ? 'https://apps.apple.com/app/id6760679807'
+        : '';
+      // replace() keeps this page out of history, so Back does not loop.
+      if (url) location.replace(url);
+    })(navigator.userAgent);
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, follow">
   <meta name="description" content="Choose the Apple App Store or Google Play for IZEM.">
